@@ -17,6 +17,14 @@ jobs:
 
       - name: Extract Android project
         run: unzip -o WakeUpChallenge-Android-Source.zip -d .
+        
+      - name: Align Java and Kotlin JVM targets
+        run: |
+          sed -i '/buildFeatures { compose = true }/i\
+              compileOptions {\
+                  sourceCompatibility = JavaVersion.VERSION_17\
+                  targetCompatibility = JavaVersion.VERSION_17\
+              }' WakeUpChallenge/app/build.gradle.kts
 
       - name: Set up Java
         uses: actions/setup-java@v4
